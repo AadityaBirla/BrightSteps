@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightSteps - Small Steps Today, Giant Leaps Tomorrow</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fredoka+One:wght@400&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .font-playful {
+            font-family: 'Fredoka One', cursive;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .gradient-bg-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .gradient-bg-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .gradient-bg-4 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .bounce-slow {
+            animation: bounce-slow 2s infinite;
+        }
+        
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 1s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 1s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulseGlow {
+            from { box-shadow: 0 0 20px rgba(102, 126, 234, 0.4); }
+            to { box-shadow: 0 0 40px rgba(102, 126, 234, 0.8); }
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .star-pattern {
+            background-image: radial-gradient(circle at 25% 25%, #fbbf24 2px, transparent 2px),
+                              radial-gradient(circle at 75% 75%, #f59e0b 2px, transparent 2px);
+            background-size: 50px 50px;
+        }
+        
+        .rainbow-text {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(240, 147, 251, 0.3);
+        }
+        
+        .feature-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-icon:hover {
+            transform: rotate(360deg) scale(1.1);
+        }
+        
+        .decorative-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+        
+        .circle-1 {
+            width: 200px;
+            height: 200px;
+            background: #667eea;
+            top: 10%;
+            right: 10%;
+            animation: floating 4s ease-in-out infinite;
+        }
+        
+        .circle-2 {
+            width: 150px;
+            height: 150px;
+            background: #f093fb;
+            top: 60%;
+            left: 5%;
+            animation: floating 3s ease-in-out infinite reverse;
+        }
+        
+        .circle-3 {
+            width: 100px;
+            height: 100px;
+            background: #43e97b;
+            top: 30%;
+            left: 15%;
+            animation: floating 5s ease-in-out infinite;
+        }
+
+        .time-button {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .time-button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .investment-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            border-radius: 50px;
+            outline: none;
+        }
+
+        .investment-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #667eea;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .investment-slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            background: #667eea;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+            border: none;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .number-counter {
+            transition: all 0.5s ease;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 10px 20px 0 0;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #667eea;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        @media print {
+            body { 
+                font-size: 12px; 
+                line-height: 1.4;
+            }
+            .floating, .bounce-slow, .slide-in-left, .slide-in-right, .fade-in-up, .pulse-glow {
+                animation: none !important;
+            }
+            .modal {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="font-playful text-2xl rainbow-text">BrightSteps</div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-gray-700 hover:text-purple-600 px-3 py-2 font-medium transition-colors">Home</a>
+                        <a href="#features" class="text-gray-700 hover:text-purple-600 px-3 py-2 font-medium transition-colors">Features</a>
+                        <a href="#calculator" class="text-gray-700 hover:text-purple-600 px-3 py-2 font-medium transition-colors">Calculator</a>
+                        <a href="#how-it-works" class="text-gray-700 hover:text-purple-600 px-3 py-2 font-medium transition-colors">How It Works</a>
+                        <a href="#learning" class="text-gray-700 hover:text-purple-600 px-3 py-2 font-medium transition-colors">Learning</a>
+                        <a href="#contact" class="text-gray-700 hover:text-purple-600 px-3 py-2 font-medium transition-colors">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-gray-700 hover:text-purple-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen gradient-bg flex items-center overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="decorative-circle circle-1"></div>
+        <div class="decorative-circle circle-2"></div>
+        <div class="decorative-circle circle-3"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white slide-in-left">
+                    <h1 class="text-5xl lg:text-7xl font-bold mb-4 text-shadow">
+                        <span class="font-playful">Bright</span><span class="font-bold">Steps</span>
+                    </h1>
+                    <h2 class="text-2xl lg:text-3xl mb-6 text-yellow-200 font-medium">
+                        Small steps today, giant leaps tomorrow
+                    </h2>
+                    <p class="text-xl mb-8 text-purple-100 leading-relaxed">
+                        Building your child's financial future has never been easier. Start investing for their dreams with as little as you want, while they learn money skills through fun, gamified experiences.
+                    </p>
+                    
+                    <!-- Enhanced Stats Display -->
+                    <div class="grid grid-cols-3 gap-4 mb-8">
+                        <div class="stats-card rounded-xl p-4 text-center">
+                            <div class="text-2xl font-bold text-yellow-300">₹100</div>
+                            <div class="text-sm text-purple-100">Min. Investment</div>
+                        </div>
+                        <div class="stats-card rounded-xl p-4 text-center">
+                            <div class="text-2xl font-bold text-yellow-300">12%*</div>
+                            <div class="text-sm text-purple-100">Expected Returns</div>
+                        </div>
+                        <div class="stats-card rounded-xl p-4 text-center">
+                            <div class="text-2xl font-bold text-yellow-300">0%</div>
+                            <div class="text-sm text-purple-100">Setup Fees</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="btn-primary px-8 py-4 rounded-full text-white font-semibold text-lg pulse-glow" onclick="openModal('signupModal')">
+                            <i class="fas fa-rocket mr-2"></i>
+                            Start Their Journey
+                        </button>
+                        <button class="btn-secondary px-8 py-4 rounded-full text-white font-semibold text-lg" onclick="document.getElementById('calculator').scrollIntoView({behavior: 'smooth'})">
+                            <i class="fas fa-calculator mr-2"></i>
+                            Try Calculator
+                        </button>
+                    </div>
+                </div>
+                <div class="slide-in-right">
+                    <div class="relative">
+                        <!-- Enhanced Central Character -->
+                        <div class="bg-white rounded-3xl p-8 shadow-2xl floating max-w-md mx-auto">
+                            <div class="text-center">
+                                <div class="w-24 h-24 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl">
+                                    🌟
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-2">Bright Future, Small Steps</h3>
+                                <p class="text-gray-600 mb-4">Every small step counts!</p>
+                                
+                                <!-- Real-time Investment Simulation -->
+                                <div class="bg-gray-50 rounded-2xl p-4">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm text-gray-600">Live Portfolio Growth</span>
+                                        <span class="text-green-600 font-bold" id="hero-growth">+24.5%</span>
+                                    </div>
+                                    <div class="bg-gray-200 rounded-full h-3 relative overflow-hidden">
+                                        <div class="bg-gradient-to-r from-green-400 to-blue-500 h-3 rounded-full transition-all duration-1000" style="width: 75%" id="hero-progress"></div>
+                                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-30 animate-pulse"></div>
+                                    </div>
+                                    <div class="mt-2 text-xs text-gray-500">
+                                        Portfolio Value: <span class="font-bold text-blue-600" id="hero-value">₹1,24,500</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Enhanced Floating Elements -->
+                        <div class="absolute -top-4 -left-4 bg-yellow-400 rounded-full w-16 h-16 flex items-center justify-center text-2xl bounce-slow shadow-lg">
+                            💰
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 bg-pink-400 rounded-full w-16 h-16 flex items-center justify-center text-2xl floating shadow-lg">
+                            🎯
+                        </div>
+                        <div class="absolute top-1/2 -left-8 bg-blue-400 rounded-full w-12 h-12 flex items-center justify-center text-xl bounce-slow shadow-lg">
+                            📚
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-800 mb-4">
+                    Why Parents <span class="rainbow-text">Choose</span> BrightSteps
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    We've designed every feature with your child's future in mind, making investing simple for parents and exciting for kids.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Feature 1: Seamless Digital Onboarding -->
+                <div class="card-hover bg-gradient-to-br from-purple-50 to-blue-50 rounded-3xl p-8 text-center border border-purple-100" onclick="openModal('signupModal')">
+                    <div class="feature-icon gradient-bg mb-6">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Set up their future in minutes</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Effortless, paperless onboarding — open an investment account for your child quickly, securely, and 100% compliant.
+                    </p>
+                    <div class="mt-6 bg-white rounded-xl p-4 shadow-sm">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-500">Setup Time</span>
+                            <span class="font-bold text-purple-600">3 minutes</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm mt-2">
+                            <span class="text-gray-500">Documents</span>
+                            <span class="font-bold text-green-600">Digital Only</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2: Investing for Kids -->
+                <div class="card-hover bg-gradient-to-br from-pink-50 to-rose-50 rounded-3xl p-8 text-center border border-pink-100" onclick="openModal('investModal')">
+                    <div class="feature-icon gradient-bg-2 mb-6">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Dream big, invest small</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Start with as little as you like and build long-term wealth for your child's education, passions, and milestones.
+                    </p>
+                    <div class="mt-6 bg-white rounded-xl p-4 shadow-sm">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-500">Minimum Amount</span>
+                            <span class="font-bold text-pink-600">₹100</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm mt-2">
+                            <span class="text-gray-500">Growth Potential</span>
+                            <span class="font-bold text-green-600">Long-term</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 3: Gifting from Relatives -->
+                <div class="card-hover bg-gradient-to-br from-blue-50 to-cyan-50 rounded-3xl p-8 text-center border border-blue-100" onclick="openModal('giftModal')">
+                    <div class="feature-icon gradient-bg-3 mb-6">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">The gift that grows with them</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Birthdays, festivals, or just love — relatives can gift investments instead of toys, creating memories that appreciate in value.
+                    </p>
+                    <div class="mt-6 bg-white rounded-xl p-4 shadow-sm">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-500">Gift Type</span>
+                            <span class="font-bold text-blue-600">Investments</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm mt-2">
+                            <span class="text-gray-500">Value</span>
+                            <span class="font-bold text-green-600">Appreciates</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 4: Financial Literacy (Gamified) -->
+                <div class="card-hover bg-gradient-to-br from-green-50 to-teal-50 rounded-3xl p-8 text-center border border-green-100" onclick="openModal('learningModal')">
+                    <div class="feature-icon gradient-bg-4 mb-6">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Money lessons, made playful</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Kids unlock badges, complete challenges, and learn lifelong money habits — all while having fun.
+                    </p>
+                    <div class="mt-6 bg-white rounded-xl p-4 shadow-sm">
+                        <div class="flex justify-center space-x-2 mb-2">
+                            <div class="w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center text-xs">🏆</div>
+                            <div class="w-6 h-6 bg-blue-400 rounded-full flex items-center justify-center text-xs">⭐</div>
+                            <div class="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center text-xs">🎯</div>
+                        </div>
+                        <div class="text-sm text-gray-500">Badges & Rewards</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Interactive Investment Calculator -->
+    <section id="calculator" class="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-800 mb-4">
+                    See Your Child's <span class="rainbow-text">Future</span> Wealth
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Discover how small, consistent investments can create substantial wealth for your child's future.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <!-- Enhanced Calculator -->
+                <div class="bg-white rounded-3xl p-8 shadow-2xl border border-purple-100">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+                        <i class="fas fa-calculator text-purple-600 mr-2"></i>
+                        Investment Calculator
+                    </h3>
+                    
+                    <div class="space-y-8">
+                        <!-- Monthly Investment Slider -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-3">Monthly Investment Amount</label>
+                            <div class="relative">
+                                <input type="range" min="500" max="10000" value="2000" 
+                                       class="investment-slider w-full" 
+                                       id="monthlySlider">
+                            </div>
+                            <div class="flex justify-between text-sm text-gray-500 mt-2">
+                                <span>₹500</span>
+                                <span class="font-bold text-purple-600 text-lg" id="monthlyDisplay">₹2,000/month</span>
+                                <span>₹10,000</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Time Horizon Buttons -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-3">Investment Time Horizon</label>
+                            <div class="grid grid-cols-4 gap-2">
+                                <button class="time-button py-3 px-4 bg-purple-100 text-purple-700 rounded-xl font-medium text-sm" data-years="10">10 Years</button>
+                                <button class="time-button py-3 px-4 bg-purple-100 text-purple-700 rounded-xl font-medium text-sm active" data-years="15">15 Years</button>
+                                <button class="time-button py-3 px-4 bg-purple-100 text-purple-700 rounded-xl font-medium text-sm" data-years="18">18 Years</button>
+                                <button class="time-button py-3 px-4 bg-purple-100 text-purple-700 rounded-xl font-medium text-sm" data-years="20">20 Years</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Enhanced Results Display -->
+                        <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-6 border border-blue-200">
+                            <h4 class="text-lg font-bold text-gray-800 mb-4 text-center">Your Investment Journey</h4>
+                            
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+                                    <div class="text-2xl font-bold text-gray-800 number-counter" id="totalInvested">₹3.6L</div>
+                                    <div class="text-sm text-gray-500">Total Invested</div>
+                                    <div class="text-xs text-green-600 mt-1">
+                                        <i class="fas fa-arrow-up mr-1"></i>
+                                        <span id="monthlyContribution">₹2,000 × 180 months</span>
+                                    </div>
+                                </div>
+                                <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+                                    <div class="text-2xl font-bold text-green-600 number-counter" id="futureValue">₹8.2L</div>
+                                    <div class="text-sm text-gray-500">Future Value</div>
+                                    <div class="text-xs text-purple-600 mt-1">
+                                        <i class="fas fa-chart-line mr-1"></i>
+                                        <span id="annualReturn">@ 12% annual return</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Wealth Created Highlight -->
+                            <div class="bg-gradient-to-r from-green-500 to-blue-500 text-white rounded-xl p-4 text-center">
+                                <div class="text-2xl font-bold number-counter" id="wealthCreated">₹4.6L</div>
+                                <div class="text-sm opacity-90">Wealth Created Through Compounding</div>
+                                <div class="text-xs opacity-75 mt-1">
+                                    <span id="returnsMultiple">2.3x</span> return on your investment
+                                </div>
+                            </div>
+                            
+                            <!-- ROI Percentage -->
+                            <div class="mt-4 text-center">
+                                <div class="inline-flex items-center bg-yellow-100 text-yellow-800 px-4 py-2 rounded-full text-sm font-medium">
+                                    <i class="fas fa-trophy mr-2"></i>
+                                    <span id="roiPercentage">127%</span> Total Return
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Enhanced Visualization with Chart -->
+                <div class="space-y-6">
+                    <!-- Growth Chart -->
+                    <div class="bg-white rounded-3xl p-6 shadow-xl">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4 text-center">Investment Growth Visualization</h4>
+                        <div style="height: 300px;">
+                            <canvas id="growthChart"></canvas>
+                        </div>
+                        <div class="mt-4 flex justify-center space-x-6 text-sm">
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 bg-blue-500 rounded mr-2"></div>
+                                <span>Total Invested</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 bg-green-500 rounded mr-2"></div>
+                                <span>Investment Value</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Life Milestones -->
+                    <div class="space-y-4">
+                        <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-3xl p-6 border border-blue-100 card-hover">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white text-xl mr-4">
+                                    🎓
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-gray-800">Higher Education</h4>
+                                    <p class="text-sm text-gray-600">Age 18 - College Dreams</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">With <span class="font-bold text-blue-600" id="milestone1Value">₹8.2L</span>, your child can pursue their dream education without financial stress.</p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-green-50 to-teal-50 rounded-3xl p-6 border border-green-100 card-hover">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white text-xl mr-4">
+                                    🏠
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-gray-800">Life Milestones</h4>
+                                    <p class="text-sm text-gray-600">Age 25 - First Home Down Payment</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">Early investments grow to support major life decisions and opportunities.</p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-3xl p-6 border border-yellow-100 card-hover">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center text-white text-xl mr-4">
+                                    🚀
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-gray-800">Entrepreneurship</h4>
+                                    <p class="text-sm text-gray-600">Age 22 - Start Their Own Business</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">Financial security enables them to take calculated risks and pursue passions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gifting Section -->
+    <section id="gifting" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-800 mb-4">
+                    The Most <span class="rainbow-text">Meaningful</span> Gift
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Birthdays, festivals, achievements, or just because you love them — relatives can directly invest in your child's future with BrightSteps gifting.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <!-- Birthday Special Gift -->
+                <div class="bg-gradient-to-br from-pink-50 to-rose-50 rounded-3xl p-8 text-center border border-pink-100 card-hover">
+                    <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-rose-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-6">
+                        🎂
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Birthday Special</h3>
+                    <div class="text-3xl font-bold text-pink-600 mb-2">₹2,500</div>
+                    <div class="text-sm text-gray-600 mb-6">From: Dadi & Dada</div>
+                    
+                    <div class="bg-white rounded-2xl p-4 mb-6">
+                        <p class="text-sm text-gray-600 mb-2">This gift will be worth</p>
+                        <div class="text-2xl font-bold text-green-600">₹10,500</div>
+                        <div class="text-xs text-gray-500">when she turns 18</div>
+                    </div>
+                    
+                    <button class="w-full btn-primary px-6 py-3 rounded-xl text-white font-semibold" onclick="openModal('giftModal')">
+                        <i class="fas fa-gift mr-2"></i>
+                        Send This Gift
+                    </button>
+                </div>
+
+                <!-- Achievement Gift -->
+                <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-3xl p-8 text-center border border-blue-100 card-hover">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-6">
+                        🏆
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Achievement Gift</h3>
+                    <div class="text-3xl font-bold text-blue-600 mb-2">₹5,000</div>
+                    <div class="text-sm text-gray-600 mb-6">From: Mama & Mami</div>
+                    
+                    <div class="bg-white rounded-2xl p-4 mb-6">
+                        <p class="text-sm text-gray-600 mb-2">This gift will be worth</p>
+                        <div class="text-2xl font-bold text-green-600">₹21,000</div>
+                        <div class="text-xs text-gray-500">when she turns 18</div>
+                    </div>
+                    
+                    <button class="w-full btn-primary px-6 py-3 rounded-xl text-white font-semibold" onclick="openModal('giftModal')">
+                        <i class="fas fa-trophy mr-2"></i>
+                        Send This Gift
+                    </button>
+                </div>
+
+                <!-- Just Because Gift -->
+                <div class="bg-gradient-to-br from-green-50 to-teal-50 rounded-3xl p-8 text-center border border-green-100 card-hover">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-6">
+                        💚
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Just Because</h3>
+                    <div class="text-3xl font-bold text-green-600 mb-2">₹1,000</div>
+                    <div class="text-sm text-gray-600 mb-6">From: Chachi</div>
+                    
+                    <div class="bg-white rounded-2xl p-4 mb-6">
+                        <p class="text-sm text-gray-600 mb-2">This gift will be worth</p>
+                        <div class="text-2xl font-bold text-green-600">₹4,200</div>
+                        <div class="text-xs text-gray-500">when she turns 18</div>
+                    </div>
+                    
+                    <button class="w-full btn-primary px-6 py-3 rounded-xl text-white font-semibold" onclick="openModal('giftModal')">
+                        <i class="fas fa-heart mr-2"></i>
+                        Send This Gift
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button class="btn-secondary px-10 py-5 rounded-full text-white font-bold text-xl shadow-2xl" onclick="openModal('giftModal')">
+                    <i class="fas fa-gift mr-3"></i>
+                    Start Gifting Today
+                </button>
+                <div class="mt-4 text-gray-600">
+                    <i class="fas fa-shield-alt mr-2"></i>
+                    100% secure • Tax benefits available
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-800 mb-4">
+                    How <span class="rainbow-text">BrightSteps</span> Works
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Simple steps to secure your child's financial future while making learning fun and engaging.
+                </p>
+            </div>
+            
+            <div class="relative">
+                <!-- Connection Line -->
+                <div class="hidden lg:block absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-purple-400 via-pink-400 via-blue-400 to-green-400 transform -translate-y-1/2 z-0"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 relative z-10">
+                    <!-- Step 1 -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-6 shadow-lg">
+                            1
+                        </div>
+                        <div class="bg-white rounded-3xl p-6 shadow-lg card-hover cursor-pointer" onclick="openModal('signupModal')">
+                            <div class="text-4xl mb-4">📱</div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Quick Signup</h3>
+                            <p class="text-gray-600">Create your account in minutes with our seamless digital onboarding process.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-gradient-to-r from-pink-500 to-rose-500 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-6 shadow-lg">
+                            2
+                        </div>
+                        <div class="bg-white rounded-3xl p-6 shadow-lg card-hover cursor-pointer" onclick="openModal('investModal')">
+                            <div class="text-4xl mb-4">💰</div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Start Investing</h3>
+                            <p class="text-gray-600">Begin with any amount and watch your child's portfolio grow over time.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-6 shadow-lg">
+                            3
+                        </div>
+                        <div class="bg-white rounded-3xl p-6 shadow-lg card-hover cursor-pointer" onclick="openModal('learningModal')">
+                            <div class="text-4xl mb-4">🎮</div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Kids Learn & Play</h3>
+                            <p class="text-gray-600">Your child learns financial literacy through fun games and challenges.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4 -->
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-6 shadow-lg">
+                            4
+                        </div>
+                        <div class="bg-white rounded-3xl p-6 shadow-lg card-hover cursor-pointer" onclick="openModal('trackingModal')">
+                            <div class="text-4xl mb-4">🚀</div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Watch Them Grow</h3>
+                            <p class="text-gray-600">Track progress as both investments and financial knowledge compound.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Centre Section -->
+    <section id="learning" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-800 mb-4">
+                    <span class="rainbow-text">Learning</span> Centre
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+                    Interactive financial education designed to make learning fun and engaging for children of all ages.
+                </p>
+                <div class="inline-flex items-center bg-yellow-100 text-yellow-800 px-6 py-3 rounded-full font-semibold">
+                    <i class="fas fa-clock mr-2"></i>
+                    Coming Soon
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Learning Module 1 -->
+                <div class="bg-white rounded-3xl p-8 shadow-lg card-hover opacity-75 cursor-pointer" onclick="openModal('learningModal')">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-6">
+                        🎮
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">Money Games</h3>
+                    <p class="text-gray-600 text-center mb-6">Interactive games teaching saving, spending, and investing concepts through play.</p>
+                    <div class="bg-gray-100 rounded-2xl p-4">
+                        <div class="flex items-center justify-between text-sm mb-2">
+                            <span class="text-gray-500">Age Group</span>
+                            <span class="font-medium">6-12 years</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-500">Modules</span>
+                            <span class="font-medium">12 Levels</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Learning Module 2 -->
+                <div class="bg-white rounded-3xl p-8 shadow-lg card-hover opacity-75 cursor-pointer" onclick="openModal('learningModal')">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-6">
+                        📚
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">Story-Based Learning</h3>
+                    <p class="text-gray-600 text-center mb-6">Engaging stories that teach financial concepts through relatable characters and situations.</p>
+                    <div class="bg-gray-100 rounded-2xl p-4">
+                        <div class="flex items-center justify-between text-sm mb-2">
+                            <span class="text-gray-500">Age Group</span>
+                            <span class="font-medium">8-16 years</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-500">Stories</span>
+                            <span class="font-medium">25+ Tales</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Learning Module 3 -->
+                <div class="bg-white rounded-3xl p-8 shadow-lg card-hover opacity-75 cursor-pointer" onclick="openModal('learningModal')">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-6">
+                        🏆
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">Achievement System</h3>
+                    <p class="text-gray-600 text-center mb-6">Badges, certificates, and rewards for completing financial literacy milestones.</p>
+                    <div class="bg-gray-100 rounded-2xl p-4">
+                        <div class="flex items-center justify-between text-sm mb-2">
+                            <span class="text-gray-500">Rewards</span>
+                            <span class="font-medium">50+ Badges</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-500">Certificates</span>
+                            <span class="font-medium">Digital</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <div class="bg-white rounded-3xl p-8 shadow-lg max-w-4xl mx-auto">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">What Kids Will Learn</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="text-center">
+                            <div class="text-3xl mb-2">💰</div>
+                            <div class="text-sm font-medium text-gray-700">Money Basics</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl mb-2">🏦</div>
+                            <div class="text-sm font-medium text-gray-700">Banking</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl mb-2">📈</div>
+                            <div class="text-sm font-medium text-gray-700">Investing</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl mb-2">🎯</div>
+                            <div class="text-sm font-medium text-gray-700">Goal Setting</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial-like Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-800 mb-4">
+                    Built for <span class="rainbow-text">Tomorrow's</span> Leaders
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Every feature, every design choice, every lesson is crafted with your child's bright future in mind.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-6">
+                        🔒
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Bank-Grade Security</h3>
+                    <p class="text-gray-600">Your child's financial data is protected with the highest levels of encryption and security protocols.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-6">
+                        ✅
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">100% Compliant</h3>
+                    <p class="text-gray-600">Fully compliant with Indian financial regulations and child protection laws, ensuring peace of mind.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-6">
+                        👨‍👩‍👧‍👦
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Family-Centric</h3>
+                    <p class="text-gray-600">Designed to bring families together around financial goals while maintaining age-appropriate interfaces.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="py-20 gradient-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl lg:text-6xl font-bold text-white mb-6 text-shadow">
+                    Ready to Start Their <span class="text-yellow-300">Journey?</span>
+                </h2>
+                <p class="text-xl lg:text-2xl text-purple-100 mb-8 leading-relaxed">
+                    Join the future of child investing. Give your child the gift of financial literacy and a head start on building wealth.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center mb-12">
+                    <button class="btn-secondary px-10 py-5 rounded-full text-white font-bold text-xl shadow-2xl" onclick="openModal('signupModal')">
+                        <i class="fas fa-rocket mr-3"></i>
+                        Get Started Now
+                    </button>
+                    <div class="text-white text-lg">
+                        <i class="fas fa-clock mr-2"></i>
+                        Setup takes less than 3 minutes
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-white">
+                    <div>
+                        <div class="text-3xl font-bold text-yellow-300">₹100</div>
+                        <div class="text-lg">Minimum to start</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-yellow-300">0%</div>
+                        <div class="text-lg">Platform fees initially</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-yellow-300">24/7</div>
+                        <div class="text-lg">Customer support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-800 mb-4">
+                    Get in <span class="rainbow-text">Touch</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Have questions about securing your child's financial future? We're here to help.
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Contact Information -->
+                    <div class="space-y-8">
+                        <div class="bg-white rounded-3xl p-8 shadow-lg">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6">Let's Connect</h3>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white mr-4">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-gray-800">Email Support</div>
+                                        <div class="text-gray-600">support@brightstep.co.in</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-white mr-4">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-gray-800">Response Time</div>
+                                        <div class="text-gray-600">Within 24 hours</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center text-white mr-4">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-gray-800">Privacy</div>
+                                        <div class="text-gray-600">Your data is secure with us</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-3xl p-8 border border-purple-100">
+                            <h4 class="text-xl font-bold text-gray-800 mb-4">Coming Soon Features</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-mobile-alt text-purple-600 mr-3"></i>
+                                    <span>Mobile App for iOS & Android</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-video text-purple-600 mr-3"></i>
+                                    <span>Live Financial Literacy Sessions</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-users text-purple-600 mr-3"></i>
+                                    <span>Parent Community Forum</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-chart-line text-purple-600 mr-3"></i>
+                                    <span>Advanced Portfolio Analytics</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div class="bg-white rounded-3xl p-8 shadow-lg">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Send us a Message</h3>
+                        
+                        <form class="space-y-6" onsubmit="handleFormSubmit(event, 'contact')">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Parent's Name</label>
+                                    <input type="text" name="parentName" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Your name" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Child's Age</label>
+                                    <select name="childAge" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" required>
+                                        <option value="">Select age</option>
+                                        <option value="0-5">0-5 years</option>
+                                        <option value="6-10">6-10 years</option>
+                                        <option value="11-15">11-15 years</option>
+                                        <option value="16-18">16-18 years</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                <input type="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="your.email@example.com" required>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">What interests you most?</label>
+                                <select name="interest" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" required>
+                                    <option value="">Select your interest</option>
+                                    <option value="starting-investments">Starting investments for my child</option>
+                                    <option value="financial-literacy">Financial literacy programs</option>
+                                    <option value="gift-investments">Gift investment options</option>
+                                    <option value="wealth-building">Long-term wealth building</option>
+                                    <option value="general">General information</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                                <textarea name="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Tell us about your child's financial goals or any questions you have..." required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full btn-primary px-6 py-4 rounded-xl text-white font-semibold text-lg">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="font-playful text-3xl rainbow-text mb-4">BrightSteps</div>
+                    <p class="text-gray-300 text-lg mb-6 max-w-md">
+                        Small steps today, giant leaps tomorrow. Building your child's financial future through smart investing and engaging financial education.
+                    </p>
+                    <div class="flex space-x-4">
+                        <div class="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center cursor-pointer" onclick="openModal('socialModal')">
+                            <i class="fab fa-facebook-f"></i>
+                        </div>
+                        <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center cursor-pointer" onclick="openModal('socialModal')">
+                            <i class="fab fa-twitter"></i>
+                        </div>
+                        <div class="w-10 h-10 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center cursor-pointer" onclick="openModal('socialModal')">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Features</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors" onclick="openModal('signupModal')">Digital Onboarding</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors" onclick="openModal('investModal')">Child Investing</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors" onclick="openModal('giftModal')">Gift Investments</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors" onclick="openModal('learningModal')">Financial Literacy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors" onclick="openModal('aboutModal')">About Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors" onclick="openModal('privacyModal')">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors" onclick="openModal('termsModal')">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors" onclick="openModal('securityModal')">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">
+                    © 2024 BrightSteps. All rights reserved. Made with ❤️ for India's children.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            <div class="p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 text-center">
+                    <i class="fas fa-rocket text-purple-600 mr-2"></i>
+                    Start Your Child's Journey
+                </h2>
+                <p class="text-gray-600 text-center mb-8">Create your account in minutes and begin building your child's financial future today.</p>
+                
+                <form class="space-y-6" onsubmit="handleFormSubmit(event, 'signup')">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Parent's Name *</label>
+                            <input type="text" name="parentName" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Your full name" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Child's Name *</label>
+                            <input type="text" name="childName" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Child's name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                            <input type="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="your.email@example.com" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                            <input type="tel" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="+91 98765 43210" required>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Child's Age *</label>
+                            <select name="childAge" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" required>
+                                <option value="">Select age</option>
+                                <option value="0-2">0-2 years</option>
+                                <option value="3-5">3-5 years</option>
+                                <option value="6-10">6-10 years</option>
+                                <option value="11-15">11-15 years</option>
+                                <option value="16-18">16-18 years</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Initial Investment *</label>
+                            <select name="initialInvestment" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" required>
+                                <option value="">Select amount</option>
+                                <option value="500">₹500</option>
+                                <option value="1000">₹1,000</option>
+                                <option value="2500">₹2,500</option>
+                                <option value="5000">₹5,000</option>
+                                <option value="10000">₹10,000</option>
+                                <option value="custom">Custom amount</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Investment Goals</label>
+                        <textarea name="investmentGoals" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="What are your financial goals for your child? (Education, Marriage, Business, etc.)"></textarea>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <input type="checkbox" name="agree" class="mr-3" required>
+                        <label class="text-sm text-gray-600">I agree to the <a href="#" class="text-purple-600 hover:underline" onclick="openModal('termsModal')">Terms of Service</a> and <a href="#" class="text-purple-600 hover:underline" onclick="openModal('privacyModal')">Privacy Policy</a></label>
+                    </div>
+                    
+                    <button type="submit" class="w-full btn-primary px-6 py-4 rounded-xl text-white font-semibold text-lg">
+                        <i class="fas fa-rocket mr-2"></i>
+                        Create Account & Start Investing
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Investment Modal -->
+    <div id="investModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('investModal')">&times;</span>
+            <div class="p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 text-center">
+                    <i class="fas fa-piggy-bank text-pink-600 mr-2"></i>
+                    Start Investing for Your Child
+                </h2>
+                <p class="text-gray-600 text-center mb-8">Begin your child's investment journey with any amount. Watch their future grow with the power of compounding.</p>
+                
+                <form class="space-y-6" onsubmit="handleFormSubmit(event, 'investment')">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Parent's Name *</label>
+                            <input type="text" name="parentName" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Your full name" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Child's Name *</label>
+                            <input type="text" name="childName" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Child's name" required>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                        <input type="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="your.email@example.com" required>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Monthly Investment *</label>
+                            <select name="monthlyAmount" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" required>
+                                <option value="">Select amount</option>
+                                <option value="500">₹500/month</option>
+                                <option value="1000">₹1,000/month</option>
+                                <option value="2000">₹2,000/month</option>
+                                <option value="3000">₹3,000/month</option>
+                                <option value="5000">₹5,000/month</option>
+                                <option value="custom">Custom amount</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Investment Duration *</label>
+                            <select name="duration" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" required>
+                                <option value="">Select duration</option>
+                                <option value="5">5 years</option>
+                                <option value="10">10 years</option>
+                                <option value="15">15 years</option>
+                                <option value="18">Until child turns 18</option>
+                                <option value="21">Until child turns 21</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Investment Purpose *</label>
+                        <select name="purpose" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" required>
+                            <option value="">Select purpose</option>
+                            <option value="education">Higher Education</option>
+                            <option value="marriage">Marriage/Wedding</option>
+                            <option value="business">Starting a Business</option>
+                            <option value="house">House Down Payment</option>
+                            <option value="general">General Wealth Building</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Risk Tolerance</label>
+                        <select name="riskTolerance" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            <option value="conservative">Conservative (Lower risk, stable returns)</option>
+                            <option value="moderate" selected>Moderate (Balanced risk and returns)</option>
+                            <option value="aggressive">Aggressive (Higher risk, higher potential returns)</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="w-full btn-primary px-6 py-4 rounded-xl text-white font-semibold text-lg">
+                        <i class="fas fa-chart-line mr-2"></i>
+                        Start Investment Journey
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gift Modal -->
+    <div id="giftModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('giftModal')">&times;</span>
+            <div class="p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 text-center">
+                    <i class="fas fa-gift text-blue-600 mr-2"></i>
+                    Gift an Investment
+                </h2>
+                <p class="text-gray-600 text-center mb-8">Give the gift that grows with time. Create lasting memories while building your child's financial future.</p>
+                
+                <form class="space-y-6" onsubmit="handleFormSubmit(event, 'gift')">
+                    <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-6 mb-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4">Gift Details</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Gift Amount *</label>
+                                <select name="giftAmount" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" required>
+                                    <option value="">Select amount</option>
+                                    <option value="1000">₹1,000</option>
+                                    <option value="2500">₹2,500</option>
+                                    <option value="5000">₹5,000</option>
+                                    <option value="10000">₹10,000</option>
+                                    <option value="25000">₹25,000</option>
+                                    <option value="custom">Custom amount</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Occasion *</label>
+                                <select name="occasion" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" required>
+                                    <option value="">Select occasion</option>
+                                    <option value="birthday">Birthday</option>
+                                    <option value="achievement">Achievement/Success</option>
+                                    <option value="festival">Festival</option>
+                                    <option value="just-because">Just Because</option>
+                                    <option value="new-year">New Year</option>
+                                    <option value="graduation">Graduation</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Your Name (Gift Giver) *</label>
+                            <input type="text" name="giverName" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Your name" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Your Relationship to Child *</label>
+                            <select name="relationship" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" required>
+                                <option value="">Select relationship</option>
+                                <option value="grandparent">Grandparent</option>
+                                <option value="uncle-aunt">Uncle/Aunt</option>
+                                <option value="cousin">Cousin</option>
+                                <option value="family-friend">Family Friend</option>
+                                <option value="godparent">Godparent</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Child's Name *</label>
+                            <input type="text" name="childName" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Child's name" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Parent's Email *</label>
+                            <input type="email" name="parentEmail" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="parent@example.com" required>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Your Email *</label>
+                        <input type="email" name="giverEmail" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="your.email@example.com" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Personal Message</label>
+                        <textarea name="message" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Write a heartfelt message that will be shared with the child..."></textarea>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-green-50 to-blue-50 rounded-2xl p-4">
+                        <div class="text-sm text-gray-600 mb-2">
+                            <i class="fas fa-chart-line mr-2 text-green-600"></i>
+                            Gift Growth Preview: A ₹5,000 gift today could be worth approximately <span class="font-bold text-green-600">₹21,000</span> when the child turns 18!
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="w-full btn-primary px-6 py-4 rounded-xl text-white font-semibold text-lg">
+                        <i class="fas fa-gift mr-2"></i>
+                        Send Investment Gift
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Learning Modal -->
+    <div id="learningModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('learningModal')">&times;</span>
+            <div class="p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 text-center">
+                    <i class="fas fa-gamepad text-green-600 mr-2"></i>
+                    Join Our Learning Program
+                </h2>
+                <p class="text-gray-600 text-center mb-8">Get early access to our gamified financial literacy program designed to teach kids money skills through fun and interactive experiences.</p>
+                
+                <form class="space-y-6" onsubmit="handleFormSubmit(event, 'learning')">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Parent's Name *</label>
+                            <input type="text" name="parentName" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Your full name" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Child's Name *</label>
+                            <input type="text" name="childName" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Child's name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                            <input type="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="your.email@example.com" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Child's Age *</label>
+                            <select name="childAge" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" required>
+                                <option value="">Select age</option>
+                                <option value="4-6">4-6 years</option>
+                                <option value="7-9">7-9 years</option>
+                                <option value="10-12">10-12 years</option>
+                                <option value="13-15">13-15 years</option>
+                                <option value="16-18">16-18 years</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-3">Learning Interests (Select all that apply)</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="flex items-center">
+                                <input type="checkbox" name="interests" value="money-basics" class="mr-2">
+                                <span class="text-sm">Money Basics</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="interests" value="saving" class="mr-2">
+                                <span class="text-sm">Saving Skills</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="interests" value="investing" class="mr-2">
+                                <span class="text-sm">Investment Concepts</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="interests" value="entrepreneurship" class="mr-2">
+                                <span class="text-sm">Entrepreneurship</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="interests" value="budgeting" class="mr-2">
+                                <span class="text-sm">Budgeting</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="interests" value="goal-setting" class="mr-2">
+                                <span class="text-sm">Goal Setting</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Learning Style</label>
+                        <select name="learningStyle" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            <option value="games">Interactive Games</option>
+                            <option value="stories">Story-based Learning</option>
+                            <option value="videos">Educational Videos</option>
+                            <option value="mixed">Mix of All Methods</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Additional Comments</label>
+                        <textarea name="comments" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Any specific learning goals or interests for your child?"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full btn-primary px-6 py-4 rounded-xl text-white font-semibold text-lg">
+                        <i class="fas fa-graduation-cap mr-2"></i>
+                        Join Learning Program
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Modals for Other Links -->
+    <!-- Tracking Modal -->
+    <div id="trackingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('trackingModal')">&times;</span>
+            <div class="p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 text-center">
+                    <i class="fas fa-chart-line text-green-600 mr-2"></i>
+                    Track Your Child's Progress
+                </h2>
+                <p class="text-gray-600 text-center mb-8">Monitor your child's investment growth and learning achievements with our comprehensive tracking dashboard.</p>
+                
+                <form class="space-y-6" onsubmit="handleFormSubmit(event, 'tracking')">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                        <input type="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Enter your registered email" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">What would you like to track?</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" name="tracking" value="investment-growth" class="mr-2" checked>
+                                <span class="text-sm">Investment Growth & Returns</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="tracking" value="learning-progress" class="mr-2" checked>
+                                <span class="text-sm">Learning Progress & Badges</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="tracking" value="milestones" class="mr-2" checked>
+                                <span class="text-sm">Financial Milestones</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="tracking" value="gifts" class="mr-2">
+                                <span class="text-sm">Gift Contributions</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="w-full btn-primary px-6 py-4 rounded-xl text-white font-semibold text-lg">
+                        <i class="fas fa-eye mr-2"></i>
+                        Access Tracking Dashboard
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generic Information Modals -->
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('aboutModal')">&times;</span>
+            <div class="p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">About BrightSteps</h2>
+                <div class="space-y-4 text-gray-600">
+                    <p>BrightSteps is India's first comprehensive platform dedicated to building children's financial futures through smart investing and engaging financial education.</p>
+                    <p>Our mission is to empower parents and relatives to create lasting financial security for children while teaching them essential money skills through gamified learning experiences.</p>
+                    <p>Founded on the principle that small steps today lead to giant leaps tomorrow, we make investing accessible, education enjoyable, and financial planning a family activity.</p>
+                </div>
+                <div class="mt-8 text-center">
+                    <button class="btn-primary px-6 py-3 rounded-xl text-white font-semibold" onclick="openModal('contactModal')">
+                        Get in Touch
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="privacyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('privacyModal')">&times;</span>
+            <div class="p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Privacy Policy</h2>
+                <div class="space-y-4 text-gray-600 text-sm max-h-64 overflow-y-auto">
+                    <p><strong>Data Collection:</strong> We collect only essential information needed to provide our services, including parent and child details, investment preferences, and learning progress.</p>
+                    <p><strong>Data Security:</strong> All data is encrypted and stored securely using bank-grade security protocols. We never share personal information without explicit consent.</p>
+                    <p><strong>Child Privacy:</strong> We adhere to strict child privacy protection standards and comply with all applicable regulations regarding children's data.</p>
+                    <p><strong>Data Usage:</strong> Information is used solely to provide investment services, track progress, and enhance the learning experience.</p>
+                    <p><strong>Contact:</strong> For privacy concerns, contact us at privacy@brightsteps.co.in</p>
+                </div>
+                <div class="mt-6 text-center">
+                    <button class="btn-primary px-6 py-3 rounded-xl text-white font-semibold" onclick="closeModal('privacyModal')">
+                        I Understand
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('termsModal')">&times;</span>
+            <div class="p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Terms of Service</h2>
+                <div class="space-y-4 text-gray-600 text-sm max-h-64 overflow-y-auto">
+                    <p><strong>Service Agreement:</strong> By using BrightSteps, you agree to our investment and educational services for minors under parental guidance.</p>
+                    <p><strong>Investment Risks:</strong> All investments carry risk. Past performance doesn't guarantee future results. Please invest responsibly.</p>
+                    <p><strong>Age Requirements:</strong> Services are designed for children under 18 with parent/guardian consent and oversight.</p>
+                    <p><strong>Account Management:</strong> Parents maintain full control over all accounts and investment decisions until the child reaches majority.</p>
+                    <p><strong>Service Changes:</strong> We reserve the right to modify services with appropriate notice to users.</p>
+                </div>
+                <div class="mt-6 text-center">
+                    <button class="btn-primary px-6 py-3 rounded-xl text-white font-semibold" onclick="closeModal('termsModal')">
+                        I Agree
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="securityModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('securityModal')">&times;</span>
+            <div class="p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Security & Compliance</h2>
+                <div class="space-y-4 text-gray-600">
+                    <div class="flex items-center">
+                        <i class="fas fa-shield-alt text-green-600 mr-3"></i>
+                        <span><strong>Bank-Grade Encryption:</strong> 256-bit SSL encryption for all data transmission</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-green-600 mr-3"></i>
+                        <span><strong>Regulatory Compliance:</strong> Fully compliant with SEBI and RBI regulations</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-lock text-green-600 mr-3"></i>
+                        <span><strong>Secure Storage:</strong> Data stored in ISO 27001 certified data centers</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-user-shield text-green-600 mr-3"></i>
+                        <span><strong>Child Protection:</strong> COPPA compliant child data protection</span>
+                    </div>
+                </div>
+                <div class="mt-8 text-center">
+                    <button class="btn-primary px-6 py-3 rounded-xl text-white font-semibold" onclick="closeModal('securityModal')">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="socialModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('socialModal')">&times;</span>
+            <div class="p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Connect With Us</h2>
+                <p class="text-gray-600 text-center mb-8">Stay updated with the latest news, tips, and features from BrightSteps.</p>
+                
+                <form class="space-y-6" onsubmit="handleFormSubmit(event, 'social')">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                        <input type="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="your.email@example.com" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-3">Follow us on social media:</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" name="social" value="newsletter" class="mr-2" checked>
+                                <span class="text-sm">Subscribe to Newsletter</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="social" value="facebook" class="mr-2">
+                                <span class="text-sm">Facebook Updates</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="social" value="instagram" class="mr-2">
+                                <span class="text-sm">Instagram Stories</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="social" value="twitter" class="mr-2">
+                                <span class="text-sm">Twitter Updates</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="w-full btn-primary px-6 py-4 rounded-xl text-white font-semibold text-lg">
+                        <i class="fas fa-heart mr-2"></i>
+                        Stay Connected
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Investment Calculator Logic
+        let currentYears = 15;
+        let currentMonthly = 2000;
+        let growthChart = null;
+
+        // Format number to Indian currency
+        function formatIndianCurrency(amount) {
+            if (amount >= 10000000) {
+                return `₹${(amount / 10000000).toFixed(1)}Cr`;
+            } else if (amount >= 100000) {
+                return `₹${(amount / 100000).toFixed(1)}L`;
+            } else if (amount >= 1000) {
+                return `₹${(amount / 1000).toFixed(0)}K`;
+            } else {
+                return `₹${amount.toLocaleString()}`;
+            }
+        }
+
+        // Calculate investment returns with compound interest
+        function calculateInvestment(monthly, years, annualReturn = 12) {
+            const monthlyReturn = annualReturn / 100 / 12;
+            const totalMonths = years * 12;
+            const totalInvested = monthly * totalMonths;
+            
+            // Future value of ordinary annuity formula
+            const futureValue = monthly * (((1 + monthlyReturn) ** totalMonths - 1) / monthlyReturn);
+            const wealthCreated = futureValue - totalInvested;
+            const totalReturnPercentage = ((futureValue - totalInvested) / totalInvested) * 100;
+            const returnsMultiple = futureValue / totalInvested;
+
+            return {
+                totalInvested,
+                futureValue,
+                wealthCreated,
+                totalReturnPercentage,
+                returnsMultiple
+            };
+        }
+
+        // Update all calculator displays
+        function updateCalculatorDisplay() {
+            const results = calculateInvestment(currentMonthly, currentYears);
+            
+            // Update display elements
+            document.getElementById('monthlyDisplay').textContent = `₹${currentMonthly.toLocaleString()}/month`;
+            document.getElementById('totalInvested').textContent = formatIndianCurrency(results.totalInvested);
+            document.getElementById('futureValue').textContent = formatIndianCurrency(results.futureValue);
+            document.getElementById('wealthCreated').textContent = formatIndianCurrency(results.wealthCreated);
+            document.getElementById('monthlyContribution').textContent = `₹${currentMonthly.toLocaleString()} × ${currentYears * 12} months`;
+            document.getElementById('roiPercentage').textContent = `${Math.round(results.totalReturnPercentage)}%`;
+            document.getElementById('returnsMultiple').textContent = `${results.returnsMultiple.toFixed(1)}x`;
+            
+            // Update milestone values
+            document.getElementById('milestone1Value').textContent = formatIndianCurrency(results.futureValue);
+            
+            updateGrowthChart();
+        }
+
+        // Create/update the growth chart
+        function updateGrowthChart() {
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            
+            if (growthChart) {
+                growthChart.destroy();
+            }
+
+            // Generate data points for the chart
+            const years = [];
+            const investedData = [];
+            const valueData = [];
+
+            for (let year = 0; year <= currentYears; year++) {
+                years.push(`Year ${year}`);
+                const results = calculateInvestment(currentMonthly, year);
+                investedData.push(results.totalInvested);
+                valueData.push(results.futureValue);
+            }
+
+            growthChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: years,
+                    datasets: [{
+                        label: 'Total Invested',
+                        data: investedData,
+                        borderColor: '#3B82F6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        borderWidth: 3,
+                        fill: false,
+                        tension: 0.4
+                    }, {
+                        label: 'Investment Value',
+                        data: valueData,
+                        borderColor: '#10B981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        borderWidth: 3,
+                        fill: false,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + formatIndianCurrency(context.raw);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return formatIndianCurrency(value);
+                                }
+                            }
+                        },
+                        x: {
+                            display: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Form submission handler
+        function handleFormSubmit(event, formType) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Show success message
+            alert(`Thank you for your interest in BrightSteps! We've received your ${formType} form submission and will contact you within 24 hours.`);
+            
+            // Close modal
+            const modal = event.target.closest('.modal');
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+            
+            // Reset form
+            event.target.reset();
+            
+            // Log data for demonstration (in real app, this would be sent to server)
+            console.log(`${formType} form submitted:`, data);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Initialize calculator
+        document.addEventListener('DOMContentLoaded', function() {
+            // Monthly investment slider
+            const monthlySlider = document.getElementById('monthlySlider');
+            monthlySlider.addEventListener('input', function() {
+                currentMonthly = parseInt(this.value);
+                updateCalculatorDisplay();
+            });
+
+            // Time horizon buttons
+            const timeButtons = document.querySelectorAll('.time-button');
+            timeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    timeButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    currentYears = parseInt(this.getAttribute('data-years'));
+                    updateCalculatorDisplay();
+                });
+            });
+
+            // Initial calculation
+            updateCalculatorDisplay();
+        });
+
+        // Hero section animation updates
+        function updateHeroAnimation() {
+            const growthElement = document.getElementById('hero-growth');
+            const progressElement = document.getElementById('hero-progress');
+            const valueElement = document.getElementById('hero-value');
+            
+            setInterval(() => {
+                // Simulate live portfolio updates
+                const randomGrowth = (20 + Math.random() * 10).toFixed(1);
+                const progressWidth = Math.min(95, 60 + Math.random() * 30);
+                const baseValue = 100000;
+                const randomValue = baseValue + (Math.random() * 50000);
+                
+                growthElement.textContent = `+${randomGrowth}%`;
+                progressElement.style.width = `${progressWidth}%`;
+                valueElement.textContent = formatIndianCurrency(randomValue);
+            }, 3000);
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            updateHeroAnimation();
+            
+            // Intersection Observer for fade-in animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all animated elements
+            document.querySelectorAll('.card-hover, .fade-in-up').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
